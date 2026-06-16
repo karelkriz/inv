@@ -32,399 +32,201 @@ body {
   min-height: 100vh;
 }
 
-/* ── Header ── */
+/* Header */
 header {
   background: var(--text);
   padding: 0 24px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 54px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  display: flex; align-items: center; gap: 14px;
+  height: 54px; position: sticky; top: 0; z-index: 100;
 }
 .logo-mark {
-  background: var(--accent);
-  color: white;
-  width: 30px; height: 30px;
-  border-radius: 6px;
+  background: var(--accent); color: white;
+  width: 30px; height: 30px; border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
   font-size: 16px; flex-shrink: 0;
 }
 header h1 { font-size: 15px; font-weight: 700; color: white; letter-spacing: -0.2px; }
-.header-right {
-  margin-left: auto;
-  display: none;
-  align-items: center;
-  gap: 20px;
-}
+.header-right { margin-left: auto; display: none; align-items: center; gap: 20px; }
 .stat-pill { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.6); }
 .stat-pill strong { color: white; font-variant-numeric: tabular-nums; }
 .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .dot-green { background: #22C55E; }
 .dot-red { background: #EF4444; }
 
-/* ── Progress ── */
 .progress-track { height: 3px; background: var(--border); }
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--success), #22C55E);
-  transition: width 0.5s ease;
-}
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--success), #22C55E); transition: width 0.5s ease; }
 
-/* ── Setup ── */
-#setup {
-  max-width: 580px;
-  margin: 60px auto 40px;
-  padding: 0 20px;
+/* Setup */
+#setup { max-width: 580px; margin: 48px auto 40px; padding: 0 20px; }
+.setup-title { font-size: 30px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 6px; }
+.setup-sub { color: var(--text-muted); font-size: 15px; margin-bottom: 28px; line-height: 1.55; }
+.warn-banner {
+  background: #FEF3C7; border: 1px solid #FCD34D; color: #92400E;
+  border-radius: 10px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; margin-bottom: 18px;
 }
-.setup-title {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.6px;
-  margin-bottom: 6px;
-}
-.setup-sub {
-  color: var(--text-muted);
-  font-size: 15px;
-  margin-bottom: 32px;
-  line-height: 1.55;
-}
+.warn-banner strong { font-weight: 800; }
+.warn-banner code { background: rgba(146,64,14,0.12); color: #78350F; border-color: rgba(146,64,14,0.2); }
 .setup-card {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
+  background: var(--surface); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);
 }
-.step-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 14px;
-}
+.step-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
 .step-badge {
-  background: var(--accent);
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
-  width: 26px; height: 26px;
-  border-radius: 50%;
+  background: var(--accent); color: white; font-size: 12px; font-weight: 800;
+  width: 26px; height: 26px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; margin-top: 1px;
-  transition: background 0.2s;
+  flex-shrink: 0; margin-top: 1px; transition: background 0.2s;
 }
 .step-badge.done { background: var(--success); }
 .step-info h2 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
 .step-info p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 code {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-family: 'Courier New', monospace;
-  font-size: 12px;
-  color: var(--info);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  padding: 1px 5px; font-family: 'Courier New', monospace; font-size: 12px; color: var(--info);
 }
 .btn-file {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 9px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-  letter-spacing: 0.1px;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: white; border: none; border-radius: 8px;
+  padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 0.15s; letter-spacing: 0.1px;
 }
 .btn-file:hover { background: #C2410C; }
-.load-status {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+.load-status { margin-top: 10px; font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
 .load-status.ok { color: var(--success); }
 .load-status.err { color: var(--danger); }
+.mode-note {
+  margin-top: 12px; font-size: 12px; color: var(--text-muted); line-height: 1.55;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+}
+.mode-note strong { color: var(--text); }
+.mode-note.live { background: var(--success-light); border-color: rgba(22,163,74,0.25); }
+.mode-note.live strong { color: var(--success); }
 .start-btn {
-  width: 100%;
-  background: var(--text);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 14px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  gap: 8px;
-  transition: background 0.15s;
-  margin-top: 4px;
-  letter-spacing: -0.1px;
+  width: 100%; background: var(--text); color: white; border: none; border-radius: 10px;
+  padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.15s; margin-top: 4px; letter-spacing: -0.1px;
 }
 .start-btn:hover:not(:disabled) { background: #1A2E3E; }
 .start-btn:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
 
-/* ── App ── */
+/* App */
 #app { display: none; }
-
 .filter-bar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 20px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  position: sticky;
-  top: 54px;
-  z-index: 50;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  position: sticky; top: 54px; z-index: 50;
 }
 .filter-bar input[type="text"] {
-  flex: 1;
-  min-width: 180px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 13px;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.15s;
+  flex: 1; min-width: 180px; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 13px; background: var(--bg); color: var(--text);
+  outline: none; transition: border-color 0.15s;
 }
 .filter-bar input[type="text"]:focus { border-color: var(--accent); }
 .filter-bar select {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-size: 13px;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  cursor: pointer;
-  max-width: 160px;
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px;
+  background: var(--bg); color: var(--text); outline: none; cursor: pointer; max-width: 160px;
 }
 .chip {
-  border: 1px solid var(--border);
-  background: transparent;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
+  border: 1px solid var(--border); background: transparent; border-radius: 20px;
+  padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted);
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
 }
 .chip:hover { border-color: var(--text-muted); color: var(--text); }
 .chip.active-all { border-color: var(--text); background: var(--text); color: white; }
 .chip.active-ok  { border-color: var(--success); background: var(--success-light); color: var(--success); }
 .chip.active-no  { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
 
-/* ── Grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 14px;
-  padding: 20px;
-}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; padding: 20px; }
 
-/* ── Card ── */
 .card {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  transition: box-shadow 0.2s, transform 0.2s;
-  position: relative;
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 1px solid var(--border); overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s; position: relative;
 }
 .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
-
-.card-photo {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  display: block;
-}
-
-/* Missing photo: crosshatch signature */
+.card-photo { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .card-empty {
-  width: 100%;
-  aspect-ratio: 1;
-  background: var(--surface-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
+  width: 100%; aspect-ratio: 1; background: var(--surface-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
 }
 .card-empty::before {
-  content: '';
-  position: absolute;
-  inset: 0;
+  content: ''; position: absolute; inset: 0;
   background-image:
     repeating-linear-gradient(45deg,  transparent, transparent 8px, rgba(234,88,12,0.06) 8px, rgba(234,88,12,0.06) 9px),
     repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(234,88,12,0.06) 8px, rgba(234,88,12,0.06) 9px);
 }
-.empty-cam   { font-size: 30px; opacity: 0.25; position: relative; }
-.empty-label {
-  font-size: 10px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 1.5px;
-  color: var(--danger); opacity: 0.55; position: relative;
-}
-
-/* Status badge (corner) */
+.empty-cam { font-size: 30px; opacity: 0.25; position: relative; }
+.empty-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--danger); opacity: 0.55; position: relative; }
 .card-badge {
-  position: absolute;
-  top: 8px; right: 8px;
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 800;
+  position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
   box-shadow: 0 1px 4px rgba(0,0,0,0.25);
 }
-.card-badge.ok  { background: var(--success); color: white; }
-.card-badge.no  { background: var(--danger);  color: white; }
-
+.card-badge.ok { background: var(--success); color: white; }
+.card-badge.no { background: var(--danger); color: white; }
 .card-body { padding: 10px 12px 12px; }
-
-.card-name {
-  font-size: 13px; font-weight: 600;
-  line-height: 1.35; margin-bottom: 6px;
-  color: var(--text);
-}
-.card-row {
-  display: flex; align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px; gap: 6px;
-}
+.card-name { font-size: 13px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; color: var(--text); }
+.card-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; }
 .card-id {
-  font-family: 'Courier New', monospace;
-  font-size: 10px; color: var(--info);
-  background: rgba(30,77,140,0.07);
-  padding: 2px 6px; border-radius: 3px;
-  font-weight: 700; letter-spacing: 0.5px;
+  font-family: 'Courier New', monospace; font-size: 10px; color: var(--info);
+  background: rgba(30,77,140,0.07); padding: 2px 6px; border-radius: 3px; font-weight: 700; letter-spacing: 0.5px;
 }
 .room-tag {
-  font-size: 10px; font-weight: 600;
-  color: var(--accent); background: var(--accent-light);
-  padding: 2px 8px; border-radius: 20px;
-  white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; max-width: 90px;
+  font-size: 10px; font-weight: 600; color: var(--accent); background: var(--accent-light);
+  padding: 2px 8px; border-radius: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px;
 }
 .btn-shoot {
-  width: 100%;
-  background: var(--danger); color: white;
-  border: none; border-radius: 7px;
-  padding: 8px; font-size: 12px; font-weight: 700;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  transition: background 0.15s; letter-spacing: 0.3px;
+  width: 100%; background: var(--danger); color: white; border: none; border-radius: 7px;
+  padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 5px; transition: background 0.15s; letter-spacing: 0.3px;
 }
 .btn-shoot:hover { background: #B91C1C; }
-.done-badge {
-  text-align: center; font-size: 11px; font-weight: 700;
-  color: var(--success); background: var(--success-light);
-  border-radius: 7px; padding: 7px;
-}
+.done-badge { text-align: center; font-size: 11px; font-weight: 700; color: var(--success); background: var(--success-light); border-radius: 7px; padding: 7px; }
 
-/* ── Empty state ── */
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 80px 20px;
-  color: var(--text-muted);
-}
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: var(--text-muted); }
 .empty-icon { font-size: 48px; margin-bottom: 12px; }
-.empty-msg  { font-size: 15px; }
+.empty-msg { font-size: 15px; }
 
-/* ── Camera modal ── */
+/* Camera modal */
 .modal-overlay {
-  display: none;
-  position: fixed; inset: 0;
-  background: rgba(15,25,35,0.82);
-  z-index: 200;
-  align-items: center; justify-content: center;
-  padding: 20px;
+  display: none; position: fixed; inset: 0; background: rgba(15,25,35,0.82); z-index: 200;
+  align-items: center; justify-content: center; padding: 20px;
 }
 .modal-overlay.open { display: flex; }
-.modal {
-  background: var(--surface);
-  border-radius: 16px;
-  overflow: hidden;
-  width: 100%;
-  max-width: 480px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.4);
-}
-.modal-header {
-  background: var(--text);
-  padding: 14px 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-.modal-header-icon {
-  background: var(--accent); color: white;
-  width: 32px; height: 32px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px; flex-shrink: 0;
-}
+.modal { background: var(--surface); border-radius: 16px; overflow: hidden; width: 100%; max-width: 480px; box-shadow: 0 32px 80px rgba(0,0,0,0.4); }
+.modal-header { background: var(--text); padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+.modal-header-icon { background: var(--accent); color: white; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
 .modal-header-text { flex: 1; overflow: hidden; }
 .modal-title { font-size: 14px; font-weight: 700; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.modal-sub   { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 1px; }
-.modal-close {
-  background: none; border: none;
-  color: rgba(255,255,255,0.45);
-  font-size: 20px; cursor: pointer;
-  padding: 4px; line-height: 1;
-  flex-shrink: 0;
-}
+.modal-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+.modal-close { background: none; border: none; color: rgba(255,255,255,0.45); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1; flex-shrink: 0; }
 .modal-close:hover { color: white; }
 .modal-body { padding: 20px; }
-
-video, canvas {
-  width: 100%; border-radius: 10px;
-  background: #000;
-  aspect-ratio: 4/3;
-  object-fit: cover; display: block;
-}
+video, canvas { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 4/3; object-fit: cover; display: block; }
 #camCanvas { display: none; }
-
 .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
-.btn {
-  flex: 1; padding: 10px 8px;
-  border-radius: 8px; font-size: 13px; font-weight: 700;
-  cursor: pointer; border: none;
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  transition: opacity 0.15s, background 0.15s;
-}
+.btn { flex: 1; padding: 10px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; display: flex; align-items: center; justify-content: center; gap: 5px; transition: opacity 0.15s, background 0.15s; }
 .btn:hover { opacity: 0.85; }
-.btn-orange { background: var(--accent);   color: white; }
-.btn-green  { background: var(--success);  color: white; }
-.btn-gray   { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn-orange { background: var(--accent); color: white; }
+.btn-green { background: var(--success); color: white; }
+.btn-gray { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
 .btn-gray:hover { color: var(--text); }
+.divider-text { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--text-dim); margin: 10px 0; text-transform: uppercase; letter-spacing: 1px; }
+.divider-text::before, .divider-text::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.cam-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; text-align: center; }
 
-.divider-text {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 11px; color: var(--text-dim);
-  margin: 10px 0;
-  text-transform: uppercase; letter-spacing: 1px;
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: #fff; padding: 12px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; box-shadow: 0 8px 28px rgba(0,0,0,.3);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 300; max-width: 90vw; text-align: center;
 }
-.divider-text::before, .divider-text::after {
-  content: ''; flex: 1; height: 1px; background: var(--border);
-}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ── Responsive ── */
 @media (max-width: 520px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
   .filter-bar { gap: 6px; padding: 8px 12px; }
@@ -434,9 +236,8 @@ video, canvas {
 </head>
 <body>
 
-<!-- ══════ HEADER ══════ -->
 <header>
-  <div class="logo-mark">📷</div>
+  <div class="logo-mark">&#128247;</div>
   <h1>Inventura fotek</h1>
   <div class="header-right" id="headerRight">
     <div class="stat-pill"><div class="dot dot-green"></div><span>S fotkou: <strong id="statWith">0</strong></span></div>
@@ -445,20 +246,21 @@ video, canvas {
 </header>
 <div class="progress-track"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
 
-<!-- ══════ SETUP ══════ -->
 <div id="setup">
   <h1 class="setup-title">Inventura fotek</h1>
-  <p class="setup-sub">Načtěte seznam položek z CSV a složku s fotkami.<br>Chybějící fotky přidáte přímo z aplikace – fotoaparátem nebo ze souboru.</p>
+  <p class="setup-sub">Načtěte seznam položek z CSV a složku s fotkami.<br>Chybějící fotky pořídíte přímo z aplikace.</p>
+
+  <div id="warnBanner"></div>
 
   <div class="setup-card">
     <div class="step-row">
       <div class="step-badge" id="badge1">1</div>
       <div class="step-info">
         <h2>Načíst seznam položek (CSV)</h2>
-        <p>Sloupce <code>id</code>, <code>název</code> a <code>místnost</code> (rozpozná i anglické názvy jako <code>name</code>, <code>room</code>). <strong>Bez záhlaví</strong> se použije pořadí sloupců: 1. = ID, 2. = název, 3. = místnost. Oddělovač: čárka nebo středník, kódování UTF-8.</p>
+        <p>Sloupce <code>id</code>, <code>název</code> a <code>místnost</code> (rozpozná i anglické názvy jako <code>name</code>, <code>room</code>). <strong>Bez záhlaví</strong> se použije pořadí sloupců: 1.&nbsp;=&nbsp;ID, 2.&nbsp;=&nbsp;název, 3.&nbsp;=&nbsp;místnost. Oddělovač: čárka nebo středník, kódování UTF-8.</p>
       </div>
     </div>
-    <button class="btn-file" onclick="document.getElementById('csvFile').click()">📂 Vybrat CSV soubor</button>
+    <button class="btn-file" onclick="document.getElementById('csvFile').click()">&#128194; Vybrat CSV soubor</button>
     <input type="file" id="csvFile" accept=".csv,.txt" style="display:none">
     <div class="load-status" id="csvStatus">Nevybráno</div>
   </div>
@@ -468,41 +270,38 @@ video, canvas {
       <div class="step-badge" id="badge2">2</div>
       <div class="step-info">
         <h2>Vybrat složku s fotkami (volitelné)</h2>
-        <p>Fotky pojmenované dle ID položky, např. <code>A001.jpg</code>, <code>B007.png</code>. Podporovány: JPG, PNG, WEBP, HEIC, GIF, BMP, AVIF a další. Porovnání je bez ohledu na velikost písmen.</p>
+        <p>Fotky pojmenované dle ID položky, např. <code>A001.jpg</code>, <code>B007.png</code>. Podporovány: JPG, PNG, WEBP, HEIC, GIF, BMP, AVIF a další. Porovnání nezáleží na velikosti písmen.</p>
       </div>
     </div>
-    <button class="btn-file" onclick="document.getElementById('folderInput').click()">📁 Vybrat složku</button>
+    <button class="btn-file" onclick="pickFolder()">&#128193; Vybrat složku</button>
     <input type="file" id="folderInput" webkitdirectory multiple style="display:none">
     <div class="load-status" id="folderStatus">Nevybráno (volitelné)</div>
+    <div class="mode-note" id="modeNote"></div>
   </div>
 
-  <button class="start-btn" id="startBtn" disabled onclick="launchApp()">▶ Spustit inventuru</button>
+  <button class="start-btn" id="startBtn" disabled onclick="launchApp()">&#9654; Spustit inventuru</button>
 </div>
 
-<!-- ══════ APP ══════ -->
 <div id="app">
   <div class="filter-bar">
-    <input type="text" id="searchInput" placeholder="🔍 Hledat dle názvu, ID nebo místnosti…" oninput="render()">
-    <select id="roomSel" onchange="render()">
-      <option value="">Všechny místnosti</option>
-    </select>
+    <input type="text" id="searchInput" placeholder="&#128269; Hledat dle názvu, ID nebo místnosti…" oninput="render()">
+    <select id="roomSel" onchange="render()"><option value="">Všechny místnosti</option></select>
     <button class="chip active-all" id="chipAll" onclick="setStatus('all')">Vše</button>
-    <button class="chip" id="chipOk"  onclick="setStatus('ok')">✅ S fotkou</button>
-    <button class="chip" id="chipNo"  onclick="setStatus('no')">❌ Bez fotky</button>
+    <button class="chip" id="chipOk" onclick="setStatus('ok')">&#9989; S fotkou</button>
+    <button class="chip" id="chipNo" onclick="setStatus('no')">&#10060; Bez fotky</button>
   </div>
   <div class="grid" id="grid"></div>
 </div>
 
-<!-- ══════ CAMERA MODAL ══════ -->
 <div class="modal-overlay" id="camModal" onclick="handleOverlayClick(event)">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-header-icon">📷</div>
+      <div class="modal-header-icon">&#128247;</div>
       <div class="modal-header-text">
         <div class="modal-title" id="camTitle">Vyfotit položku</div>
-        <div class="modal-sub"   id="camSub">—</div>
+        <div class="modal-sub" id="camSub">—</div>
       </div>
-      <button class="modal-close" onclick="closeCam()" title="Zavřít">✕</button>
+      <button class="modal-close" onclick="closeCam()" title="Zavřít">&#10005;</button>
     </div>
     <div class="modal-body">
       <video id="camVideo" autoplay playsinline muted></video>
@@ -510,41 +309,56 @@ video, canvas {
 
       <div id="actionsLive">
         <div class="modal-actions">
-          <button class="btn btn-orange" onclick="snap()">📸 Vyfotit</button>
-          <button class="btn btn-gray"   onclick="document.getElementById('filePick').click()">🖼 Nahrát soubor</button>
-          <button class="btn btn-gray"   onclick="closeCam()">✕ Zrušit</button>
+          <button class="btn btn-orange" onclick="snap()">&#128248; Vyfotit</button>
+          <button class="btn btn-gray" onclick="document.getElementById('filePick').click()">&#128247; Fotoaparát / soubor</button>
         </div>
-        <div class="divider-text">nebo vyberte soubor ze zařízení</div>
+        <div class="divider-text">živý náhled z kamery</div>
+      </div>
+
+      <div id="actionsFallback" style="display:none">
+        <div class="modal-actions">
+          <button class="btn btn-orange" onclick="document.getElementById('filePick').click()">&#128247; Otevřít fotoaparát / vybrat soubor</button>
+          <button class="btn btn-gray" onclick="closeCam()">&#10005; Zrušit</button>
+        </div>
+        <div class="cam-hint" id="camHint"></div>
       </div>
 
       <div id="actionsPreview" style="display:none">
         <div class="modal-actions">
-          <button class="btn btn-green" onclick="saveSnap()">✔ Uložit fotku</button>
-          <button class="btn btn-gray"  onclick="retake()">🔄 Znovu</button>
-          <button class="btn btn-gray"  onclick="closeCam()">✕ Zrušit</button>
+          <button class="btn btn-green" id="saveBtn" onclick="saveSnap()">&#10004; Uložit fotku</button>
+          <button class="btn btn-gray" onclick="retake()">&#128260; Znovu</button>
+          <button class="btn btn-gray" onclick="closeCam()">&#10005; Zrušit</button>
         </div>
       </div>
 
-      <input type="file" id="filePick" accept="image/*" style="display:none" onchange="loadFile(event)">
+      <input type="file" id="filePick" accept="image/*" capture="environment" style="display:none" onchange="loadFile(event)">
     </div>
   </div>
 </div>
 
+<a id="dl" style="display:none"></a>
+<div class="toast" id="toast"></div>
+
 <script>
 "use strict";
 
-// ── State ──────────────────────────────────────────────
 const EXTS = new Set(['jpg','jpeg','png','gif','webp','bmp','tiff','tif','heic','heif','avif','jfif','jpe']);
 
-let items = [];          // [{id, name, room}]
-let photos = {};         // id.toLowerCase() → objectURL
-let snapped = {};        // id → dataURL  (taken/uploaded in-session)
+let items = [];
+let photos = {};          // idLower -> objectURL/dataURL
+let dirHandle = null;     // File System Access directory handle (write-capable)
+let folderMode = 'none';  // 'fs' | 'input' | 'none'
 let filterStatus = 'all';
 let camStream = null;
 let camId = null;
-let snapData = null;
+let pendingBlob = null;
+let pendingExt = 'jpg';
 
-// ── File inputs ────────────────────────────────────────
+const FS_OK   = !!window.showDirectoryPicker;
+const SECURE  = window.isSecureContext;
+const IS_FILE = location.protocol === 'file:';
+
+// ── CSV input ──────────────────────────────────────────
 document.getElementById('csvFile').addEventListener('change', e => {
   const f = e.target.files[0];
   if (!f) return;
@@ -552,105 +366,102 @@ document.getElementById('csvFile').addEventListener('change', e => {
   r.onload = ev => {
     try {
       items = parseCSV(ev.target.result);
-      setStep('badge1', 'csvStatus', `✅ Načteno ${items.length} položek`);
-      checkReady();
+      setStep('badge1', 'csvStatus', `\u2705 Načteno ${items.length} položek`);
     } catch (ex) {
-      setError('csvStatus', '❌ ' + ex.message);
+      setError('csvStatus', '\u274C ' + ex.message);
       items = [];
-      checkReady();
     }
+    checkReady();
   };
   r.readAsText(f, 'UTF-8');
 });
 
+// Folder via <input> fallback
 document.getElementById('folderInput').addEventListener('change', e => {
-  photos = {};
+  photos = {}; dirHandle = null; folderMode = 'input';
   let cnt = 0;
   for (const f of e.target.files) {
     const parts = f.name.split('.');
     if (parts.length < 2) continue;
-    const ext = parts.at(-1).toLowerCase();
+    const ext = parts[parts.length - 1].toLowerCase();
     if (!EXTS.has(ext)) continue;
     const base = parts.slice(0, -1).join('.').toLowerCase();
     if (!photos[base]) { photos[base] = URL.createObjectURL(f); cnt++; }
   }
-  setStep('badge2', 'folderStatus', `✅ Načteno ${cnt} fotek ze složky`);
+  setStep('badge2', 'folderStatus', `\u2705 Načteno ${cnt} fotek (jen čtení \u2192 nové fotky se stáhnou)`);
   checkReady();
 });
 
+// Folder via File System Access API (read + write)
+async function pickFolder() {
+  if (FS_OK && SECURE) {
+    try {
+      dirHandle = await window.showDirectoryPicker({ mode: 'readwrite', id: 'inventura-fotky' });
+      photos = {}; folderMode = 'fs';
+      let cnt = 0;
+      for await (const entry of dirHandle.values()) {
+        if (entry.kind !== 'file') continue;
+        const parts = entry.name.split('.');
+        if (parts.length < 2) continue;
+        const ext = parts[parts.length - 1].toLowerCase();
+        if (!EXTS.has(ext)) continue;
+        const base = parts.slice(0, -1).join('.').toLowerCase();
+        if (!photos[base]) { const file = await entry.getFile(); photos[base] = URL.createObjectURL(file); cnt++; }
+      }
+      setStep('badge2', 'folderStatus', `\u2705 Složka připojena (zápis povolen) \u2013 ${cnt} fotek`);
+      checkReady();
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;        // user cancelled the picker
+      document.getElementById('folderInput').click();       // any other problem -> read-only fallback
+    }
+  } else {
+    document.getElementById('folderInput').click();         // browser without the API
+  }
+}
+
 function setStep(badgeId, statusId, msg) {
   const b = document.getElementById(badgeId);
-  b.className = 'step-badge done';
-  b.textContent = '✓';
-  const s = document.getElementById(statusId);
-  s.textContent = msg;
-  s.className = 'load-status ok';
+  b.className = 'step-badge done'; b.textContent = '\u2713';
+  const s = document.getElementById(statusId); s.textContent = msg; s.className = 'load-status ok';
 }
-function setError(statusId, msg) {
-  const s = document.getElementById(statusId);
-  s.textContent = msg;
-  s.className = 'load-status err';
-}
-function checkReady() {
-  document.getElementById('startBtn').disabled = items.length === 0;
-}
+function setError(statusId, msg) { const s = document.getElementById(statusId); s.textContent = msg; s.className = 'load-status err'; }
+function checkReady() { document.getElementById('startBtn').disabled = items.length === 0; }
 
-// ── CSV parser ─────────────────────────────────────────
+// ── CSV parser (header or positional) ──────────────────
 function parseCSV(raw) {
-  const lines = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
-    .trim().split('\n').map(l => l.trim()).filter(Boolean);
+  const lines = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim().split('\n').map(l => l.trim()).filter(Boolean);
   if (!lines.length) throw new Error('Soubor je prázdný.');
-
   const delim = lines[0].split(';').length > lines[0].split(',').length ? ';' : ',';
-
   const NAME_SETS = {
     id:   ['id', 'číslo', 'cislo', 'code', 'kód', 'kod'],
     name: ['název', 'nazev', 'name', 'popis', 'description', 'item', 'předmět', 'predmet', 'jméno', 'jmeno'],
     room: ['místnost', 'mistnost', 'room', 'location', 'umístění', 'umisteni', 'lokace', 'miestnost']
   };
   const allNames = [...NAME_SETS.id, ...NAME_SETS.name, ...NAME_SETS.room];
-
-  // Is the first row a header? It is, if any cell matches a known column name.
   const firstCells = splitLine(lines[0], delim).map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
   const hasHeader = firstCells.some(c => allNames.includes(c));
-
   let iId, iName, iRoom, dataLines;
-
   if (hasHeader) {
-    // Named columns — find each by its header. Only ID is required.
     const findCol = opts => firstCells.findIndex(h => opts.includes(h));
-    iId   = findCol(NAME_SETS.id);
-    iName = findCol(NAME_SETS.name);
-    iRoom = findCol(NAME_SETS.room);
+    iId = findCol(NAME_SETS.id); iName = findCol(NAME_SETS.name); iRoom = findCol(NAME_SETS.room);
     if (iId < 0) throw new Error(`Záhlaví nalezeno, ale chybí sloupec ID. Sloupce: [${firstCells.join(', ')}]`);
     dataLines = lines.slice(1);
   } else {
-    // No header → use column order: 1. = ID, 2. = název, 3. = místnost
-    iId = 0; iName = 1; iRoom = 2;
-    dataLines = lines;
+    iId = 0; iName = 1; iRoom = 2; dataLines = lines;
   }
-
-  const cell = (cols, idx) =>
-    (idx >= 0 && cols[idx] != null) ? cols[idx].replace(/^"|"$/g, '').trim() : '';
-
-  const rows = dataLines.map(line => {
-    const c = splitLine(line, delim);
-    return { id: cell(c, iId), name: cell(c, iName), room: cell(c, iRoom) };
-  }).filter(r => r.id);
-
+  const cell = (cols, idx) => (idx >= 0 && cols[idx] != null) ? cols[idx].replace(/^"|"$/g, '').trim() : '';
+  const rows = dataLines.map(line => { const c = splitLine(line, delim); return { id: cell(c, iId), name: cell(c, iName), room: cell(c, iRoom) }; }).filter(r => r.id);
   if (!rows.length) throw new Error('Nenalezeny žádné položky s vyplněným ID.');
   return rows;
 }
-
 function splitLine(line, delim) {
   const res = []; let cur = '', q = false;
   for (const ch of line) {
-    if (ch === '"') { q = !q; }
+    if (ch === '"') q = !q;
     else if (ch === delim && !q) { res.push(cur); cur = ''; }
     else cur += ch;
   }
-  res.push(cur);
-  return res;
+  res.push(cur); return res;
 }
 
 // ── Launch ─────────────────────────────────────────────
@@ -658,230 +469,272 @@ function launchApp() {
   document.getElementById('setup').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   document.getElementById('headerRight').style.display = 'flex';
-
   const rooms = [...new Set(items.map(i => i.room).filter(Boolean))].sort();
   const sel = document.getElementById('roomSel');
-  rooms.forEach(r => {
-    const o = document.createElement('option');
-    o.value = r; o.textContent = r;
-    sel.appendChild(o);
-  });
-
+  rooms.forEach(r => { const o = document.createElement('option'); o.value = r; o.textContent = r; sel.appendChild(o); });
   render();
 }
 
-// ── Photo resolution ───────────────────────────────────
-function getPhoto(id) {
-  if (snapped[id]) return snapped[id];
-  return photos[id.toLowerCase()] || null;
-}
+function getPhoto(id) { return photos[id.toLowerCase()] || null; }
 
 // ── Render ─────────────────────────────────────────────
 function render() {
-  const q    = document.getElementById('searchInput').value.toLowerCase();
+  const q = document.getElementById('searchInput').value.toLowerCase();
   const room = document.getElementById('roomSel').value;
-
   const list = items.filter(it => {
     const has = !!getPhoto(it.id);
     if (filterStatus === 'ok' && !has) return false;
-    if (filterStatus === 'no' &&  has) return false;
+    if (filterStatus === 'no' && has) return false;
     if (room && it.room !== room) return false;
-    if (q && !it.id.toLowerCase().includes(q) && !it.name.toLowerCase().includes(q) && !(it.room||'').toLowerCase().includes(q)) return false;
+    if (q && !it.id.toLowerCase().includes(q) && !it.name.toLowerCase().includes(q) && !(it.room || '').toLowerCase().includes(q)) return false;
     return true;
   });
-
-  // Stats
-  const withP   = items.filter(i => !!getPhoto(i.id)).length;
-  const without = items.length - withP;
-  document.getElementById('statWith').textContent    = withP;
-  document.getElementById('statWithout').textContent = without;
-  document.getElementById('progFill').style.width    = (items.length ? withP / items.length * 100 : 0) + '%';
-
-  // Grid
+  updateStats();
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-
   if (!list.length) {
-    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-msg">Žádné výsledky neodpovídají filtru</div></div>';
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">\uD83D\uDD0D</div><div class="empty-msg">Žádné výsledky neodpovídají filtru</div></div>';
     return;
   }
-
   list.forEach(it => {
     const url = getPhoto(it.id);
     const card = document.createElement('div');
     card.className = 'card';
-    card.id = 'card-' + it.id;
-
+    card.id = 'card-' + cssId(it.id);
     card.innerHTML =
       (url
         ? `<img class="card-photo" src="${url}" alt="${esc(it.name)}" loading="lazy">`
-        : `<div class="card-empty"><div class="empty-cam">📷</div><div class="empty-label">Foto chybí</div></div>`)
-      + `<div class="card-badge ${url ? 'ok' : 'no'}">${url ? '✓' : '!'}</div>
+        : `<div class="card-empty"><div class="empty-cam">\uD83D\uDCF7</div><div class="empty-label">Foto chybí</div></div>`)
+      + `<div class="card-badge ${url ? 'ok' : 'no'}">${url ? '\u2713' : '!'}</div>
          <div class="card-body">
-           <div class="card-name">${esc(it.name)}</div>
+           <div class="card-name">${esc(it.name) || '<span style="color:var(--text-dim)">(bez názvu)</span>'}</div>
            <div class="card-row">
              <span class="card-id">${esc(it.id)}</span>
              ${it.room ? `<span class="room-tag">${esc(it.room)}</span>` : ''}
            </div>
-           ${url
-             ? `<div class="done-badge">✅ Foto naskenováno</div>`
-             : `<button class="btn-shoot" onclick="openCam(${JSON.stringify(it.id)})">📸 Vyfotit</button>`}
+           ${url ? `<div class="done-badge">\u2705 Foto je k dispozici</div>`
+                 : `<button class="btn-shoot" data-id="${esc(it.id)}">\uD83D\uDCF8 Vyfotit</button>`}
          </div>`;
-
     grid.appendChild(card);
   });
 }
 
-// ── Filters ────────────────────────────────────────────
+// One delegated listener — fixes the per-card button (no fragile inline onclick)
+document.getElementById('grid').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-shoot');
+  if (btn) openCam(btn.dataset.id);
+});
+
 function setStatus(s) {
   filterStatus = s;
   document.getElementById('chipAll').className = 'chip';
-  document.getElementById('chipOk').className  = 'chip';
-  document.getElementById('chipNo').className  = 'chip';
-  const map = { all: 'active-all', ok: 'active-ok', no: 'active-no' };
-  document.getElementById({ all:'chipAll', ok:'chipOk', no:'chipNo' }[s]).className = 'chip ' + map[s];
+  document.getElementById('chipOk').className = 'chip';
+  document.getElementById('chipNo').className = 'chip';
+  const cls = { all: 'active-all', ok: 'active-ok', no: 'active-no' }[s];
+  const id  = { all: 'chipAll', ok: 'chipOk', no: 'chipNo' }[s];
+  document.getElementById(id).className = 'chip ' + cls;
   render();
 }
 
 // ── Camera ─────────────────────────────────────────────
 function openCam(id) {
-  camId = id;
-  snapData = null;
+  camId = id; pendingBlob = null; pendingExt = 'jpg';
   const it = items.find(i => i.id === id) || {};
-
   document.getElementById('camTitle').textContent = it.name || id;
-  document.getElementById('camSub').textContent   = `ID: ${id}${it.room ? ' · ' + it.room : ''}`;
-  document.getElementById('camVideo').style.display   = 'block';
-  document.getElementById('camCanvas').style.display  = 'none';
-  document.getElementById('actionsLive').style.display    = 'block';
+  document.getElementById('camSub').textContent = `ID: ${id}${it.room ? ' \u00B7 ' + it.room : ''}`;
+  document.getElementById('camVideo').style.display = 'block';
+  document.getElementById('camCanvas').style.display = 'none';
+  document.getElementById('actionsLive').style.display = 'block';
+  document.getElementById('actionsFallback').style.display = 'none';
   document.getElementById('actionsPreview').style.display = 'none';
   document.getElementById('camModal').classList.add('open');
 
-  if (navigator.mediaDevices?.getUserMedia) {
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 960 } },
-      audio: false
+      video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false
     }).then(s => {
-      camStream = s;
-      document.getElementById('camVideo').srcObject = s;
-    }).catch(() => {
-      document.getElementById('camVideo').style.display = 'none';
-      document.getElementById('actionsLive').innerHTML =
-        `<div class="modal-actions">
-          <button class="btn btn-orange" onclick="document.getElementById('filePick').click()">🖼 Vybrat fotografii ze souboru</button>
-          <button class="btn btn-gray" onclick="closeCam()">✕ Zrušit</button>
-        </div>`;
-    });
+      camStream = s; document.getElementById('camVideo').srcObject = s;
+    }).catch(() => showCamFallback());
   } else {
-    document.getElementById('camVideo').style.display = 'none';
-    document.getElementById('actionsLive').innerHTML =
-      `<div class="modal-actions">
-        <button class="btn btn-orange" onclick="document.getElementById('filePick').click()">🖼 Vybrat fotografii ze souboru</button>
-        <button class="btn btn-gray" onclick="closeCam()">✕ Zrušit</button>
-      </div>`;
+    showCamFallback();
   }
+}
+
+function showCamFallback() {
+  document.getElementById('camVideo').style.display = 'none';
+  document.getElementById('actionsLive').style.display = 'none';
+  document.getElementById('actionsFallback').style.display = 'block';
+  document.getElementById('camHint').textContent = IS_FILE
+    ? 'Živá kamera je při otevření přes file:// zablokovaná prohlížečem. Na telefonu se po klepnutí otevře fotoaparát, na počítači výběr souboru.'
+    : 'Na telefonu se otevře fotoaparát, na počítači výběr souboru.';
 }
 
 function snap() {
   const v = document.getElementById('camVideo');
   const c = document.getElementById('camCanvas');
-  c.width  = v.videoWidth  || 1280;
+  c.width = v.videoWidth || 1280;
   c.height = v.videoHeight || 960;
-  c.getContext('2d').drawImage(v, 0, 0);
-  snapData = c.toDataURL('image/jpeg', 0.88);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  pendingBlob = dataURLtoBlob(c.toDataURL('image/jpeg', 0.88));
+  pendingExt = 'jpg';
   stopStream();
   v.style.display = 'none';
   c.style.display = 'block';
-  document.getElementById('actionsLive').style.display    = 'none';
+  document.getElementById('actionsLive').style.display = 'none';
+  document.getElementById('actionsFallback').style.display = 'none';
   document.getElementById('actionsPreview').style.display = 'block';
 }
 
-function retake() {
-  snapData = null;
-  document.getElementById('camCanvas').style.display   = 'none';
-  document.getElementById('camVideo').style.display    = 'block';
-  document.getElementById('actionsLive').style.display = 'block';
-  document.getElementById('actionsPreview').style.display = 'none';
-  if (navigator.mediaDevices?.getUserMedia) {
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
-      .then(s => { camStream = s; document.getElementById('camVideo').srcObject = s; });
-  }
-}
-
-function saveSnap() {
-  if (!snapData || !camId) return;
-  snapped[camId] = snapData;
-  const savedId = camId;
-  closeCam();
-  patchCard(savedId);
-  updateStats();
-}
-
 function loadFile(e) {
-  const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    snapData = ev.target.result;
-    const c = document.getElementById('camCanvas');
-    const img = new Image();
-    img.onload = () => { c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); };
-    img.src = snapData;
-    document.getElementById('camVideo').style.display   = 'none';
-    c.style.display = 'block';
-    document.getElementById('actionsLive').style.display    = 'none';
-    document.getElementById('actionsPreview').style.display = 'block';
-    stopStream();
+  const f = e.target.files[0];
+  if (!f) return;
+  pendingBlob = f;
+  const m = f.name.split('.');
+  pendingExt = m.length > 1 ? m[m.length - 1].toLowerCase() : 'jpg';
+  const c = document.getElementById('camCanvas');
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
   };
-  r.readAsDataURL(f);
+  img.src = url;
+  document.getElementById('camVideo').style.display = 'none';
+  c.style.display = 'block';
+  document.getElementById('actionsLive').style.display = 'none';
+  document.getElementById('actionsFallback').style.display = 'none';
+  document.getElementById('actionsPreview').style.display = 'block';
+  stopStream();
   e.target.value = '';
 }
 
-function closeCam() {
-  stopStream();
-  document.getElementById('camModal').classList.remove('open');
-}
-function stopStream() {
-  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-}
-function handleOverlayClick(e) {
-  if (e.target === document.getElementById('camModal')) closeCam();
+function retake() {
+  pendingBlob = null;
+  document.getElementById('camCanvas').style.display = 'none';
+  document.getElementById('actionsPreview').style.display = 'none';
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    document.getElementById('camVideo').style.display = 'block';
+    document.getElementById('actionsLive').style.display = 'block';
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+      .then(s => { camStream = s; document.getElementById('camVideo').srcObject = s; })
+      .catch(() => showCamFallback());
+  } else {
+    showCamFallback();
+  }
 }
 
-// ── Patch single card (no full re-render) ──────────────
+async function saveSnap() {
+  if (!pendingBlob || !camId) return;
+  const id = camId;
+  const ext = (pendingExt === 'jpeg') ? 'jpg' : pendingExt;
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.textContent = '\u2026 Ukládám';
+
+  let outcome = 'download';
+  try {
+    if (folderMode === 'fs' && dirHandle) {
+      let perm = 'granted';
+      if (dirHandle.queryPermission) perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted' && dirHandle.requestPermission) perm = await dirHandle.requestPermission({ mode: 'readwrite' });
+      if (perm === 'granted') {
+        const fh = await dirHandle.getFileHandle(`${id}.${ext}`, { create: true });
+        const w = await fh.createWritable();
+        await w.write(pendingBlob);
+        await w.close();
+        outcome = 'saved';
+      } else {
+        downloadBlob(pendingBlob, `${id}.${ext}`);
+      }
+    } else {
+      downloadBlob(pendingBlob, `${id}.${ext}`);
+    }
+  } catch (err) {
+    downloadBlob(pendingBlob, `${id}.${ext}`);  // if direct write fails for any reason, never lose the photo
+    outcome = 'download';
+  }
+
+  const old = photos[id.toLowerCase()];
+  if (old && old.startsWith('blob:')) { try { URL.revokeObjectURL(old); } catch (_) {} }
+  photos[id.toLowerCase()] = URL.createObjectURL(pendingBlob);
+
+  btn.disabled = false; btn.textContent = '\u2714 Uložit fotku';
+  closeCam();
+  patchCard(id);
+  updateStats();
+  toast(outcome === 'saved'
+    ? `\u2705 Uloženo do složky jako ${id}.${ext}`
+    : `\u2B07 Staženo jako ${id}.${ext} \u2013 přesuňte do složky s fotkami`);
+}
+
+function closeCam() { stopStream(); document.getElementById('camModal').classList.remove('open'); }
+function stopStream() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
+function handleOverlayClick(e) { if (e.target === document.getElementById('camModal')) closeCam(); }
+
+// ── Patch one card after saving ────────────────────────
 function patchCard(id) {
-  const card = document.getElementById('card-' + id);
+  const card = document.getElementById('card-' + cssId(id));
   if (!card) { render(); return; }
   const url = getPhoto(id);
   if (!url) return;
-
   const empty = card.querySelector('.card-empty');
-  if (empty) {
-    const img = document.createElement('img');
-    img.className = 'card-photo'; img.src = url; img.alt = '';
-    card.replaceChild(img, empty);
-  }
+  if (empty) { const img = document.createElement('img'); img.className = 'card-photo'; img.src = url; img.alt = ''; card.replaceChild(img, empty); }
   const badge = card.querySelector('.card-badge');
-  if (badge) { badge.className = 'card-badge ok'; badge.textContent = '✓'; }
+  if (badge) { badge.className = 'card-badge ok'; badge.textContent = '\u2713'; }
   const btn = card.querySelector('.btn-shoot');
-  if (btn) {
-    const d = document.createElement('div');
-    d.className = 'done-badge'; d.textContent = '✅ Foto naskenováno';
-    btn.replaceWith(d);
-  }
+  if (btn) { const d = document.createElement('div'); d.className = 'done-badge'; d.textContent = '\u2705 Foto je k dispozici'; btn.replaceWith(d); }
 }
 
 function updateStats() {
   const withP = items.filter(i => !!getPhoto(i.id)).length;
-  document.getElementById('statWith').textContent    = withP;
+  document.getElementById('statWith').textContent = withP;
   document.getElementById('statWithout').textContent = items.length - withP;
-  document.getElementById('progFill').style.width    = (items.length ? withP / items.length * 100 : 0) + '%';
+  document.getElementById('progFill').style.width = (items.length ? withP / items.length * 100 : 0) + '%';
 }
 
-// ── Helpers ────────────────────────────────────────────
-function esc(s) {
-  return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// ── Utilities ──────────────────────────────────────────
+function dataURLtoBlob(d) {
+  const [head, body] = d.split(',');
+  const mime = (head.match(/:(.*?);/) || [,'image/jpeg'])[1];
+  const bin = atob(body);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
 }
+function downloadBlob(blob, filename) {
+  const a = document.getElementById('dl');
+  const u = URL.createObjectURL(blob);
+  a.href = u; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
+}
+function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function cssId(s) { return (s || '').replace(/[^a-zA-Z0-9_-]/g, '_'); }
+
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCam(); });
+
+// ── Capability-aware setup messaging ───────────────────
+(function () {
+  const note = document.getElementById('modeNote');
+  if (FS_OK && SECURE) {
+    note.className = 'mode-note live';
+    note.innerHTML = '<strong>\u2713 Přímé ukládání k dispozici.</strong> Nové fotky se uloží rovnou do vybrané složky jako <code>ID.jpg</code> \u2013 nic nepřesouváte.';
+  } else {
+    note.className = 'mode-note';
+    note.innerHTML = 'Nové fotky se stáhnou jako <code>ID.jpg</code> do složky Stažené, odkud je přesunete k ostatním. Pro ukládání rovnou do složky otevřete aplikaci v Chrome/Edge přes <code>https</code> nebo <code>http://localhost</code>.';
+  }
+  if (IS_FILE) {
+    const b = document.getElementById('warnBanner');
+    b.className = 'warn-banner';
+    b.innerHTML = '<strong>Spuštěno přes file://</strong> \u2013 živá kamera i ukládání přímo do složky jsou v tomto režimu prohlížečem zablokované. Funguje focení přes systémový fotoaparát a stažení fotky pojmenované dle ID. Plnou funkčnost získáte spuštěním přes <code>http://localhost</code> (viz návod níže pod aplikací).';
+  }
+})();
 </script>
 </body>
 </html>
